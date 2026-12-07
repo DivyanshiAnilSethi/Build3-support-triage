@@ -15,7 +15,7 @@ Rules:
 
 | ID | Date | Decision in one line | Owner | Reviewed by |
 |---|---|---|---|---|
-| DEC-000 | Example | Cap message length at 64 tokens | Example | Example |
+| DEC-001 | 7 Dec 2026 | Remove exact normalised train/frozen-test text overlaps before splitting; keep remaining duplicate groups together | Data and Evaluation Owner | Nitish Verma |
 
 ## Entry format
 
@@ -30,13 +30,13 @@ Rules:
 - **E, Explain and record:** cap at 64 tokens. It saves a third of the training time and loses nothing we can measure. We revisit it if the bank's own messages turn out longer than the training data.
 - **What would change this decision:** <the result that would reopen it>.
 
-### DEC-001 <your first decision>
+DEC-001 Protect the fixed split from exact frozen-test text overlap
 
-- **Date and owner:**
-- **P, Partition:**
-- **R, Reference first:**
-- **O, One change:**
-- **V, Verified where we did not tune:**
-- **Alternatives eliminated:**
-- **E, Explain and record:**
-- **What would change this decision:**
+- **Date and owner:** 7 Dec 2026, Data and Evaluation Owner Riya Hariya. **Reviewed by:** Nitish Verma.
+- **P, Partition:** Banking77 training data with fixed seed `20261207`. The reproducible output is `data/splits/train.csv` and `data/splits/val.csv`; split statistics are recorded in `data/audit_stats.json`.
+- **R, Reference first:** the raw 10,003-row Banking77 training source contains 26 rows whose normalised text exactly appears in `data/frozen_test.csv` (`data/audit_stats.json`). The original unfiltered split therefore risks learning answers to exact final-test messages.
+- **O, One change:** before stratified splitting, remove all 26 training rows whose normalised text matches frozen-test text. Compare text only; do not inspect or use frozen-test queue or intent labels.
+- **V, Verified where we did not tune:** `python client/accept.py leaks --train data/splits/train.csv --val data/splits/val.csv` reports 0 validation texts in training, 0 field-A texts in training, and 0 training texts in the frozen test.
+- **Alternatives eliminated:** retain all exact overlaps (26 train rows can memorise final-test text); remove them after splitting (changes a fixed validation partition and weakens reproducibility); merge or relabel source duplicates (changes client labels without evidence).
+- **E, Explain and record:** remove exact overlaps before any model work. This removes 0.26% of the raw training set and prevents direct final-test memorisation. Keep all other source examples, but assign every normalised duplicate group to one split side.
+- **What would change this decision:** a client instruction requiring original overlap rows to remain, or evidence that the normalisation incorrectly joins substantively different messages and removes valid examples.
