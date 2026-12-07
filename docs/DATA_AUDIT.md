@@ -31,14 +31,30 @@ Answer every question below with a number, a table or a short quote from the dat
 ## 4. Repeats and conflicts
 
 - How do you normalise text before comparing messages (case, punctuation, spaces)? Write the rule down.
+Normalization rule: lowercase text, remove punctuation, collapse whitespace.
 - After normalising, how many training messages repeat? Does any text appear with two different intents?
+31 repeated normalized-text groups, with 31 extra rows beyond one copy per group.
 - What do you do with repeats and conflicts (keep, drop, merge), and why? Record the decision in `docs/DECISIONS.md`.
+One group had conflicting intents: pending_top_up and top_up_reverted.
+ Policy: keep one copy for same-intent repeats; remove both rows in the conflicting group.
 
 ## 5. Overlaps between sets
 
 - Paste the output of `python client/accept.py leaks --train data/splits/train.csv --val data/splits/val.csv`.
+Leak check: 8582 training rows, 1595 validation rows (text compared after lower-casing and removing punctuation)
+-------------------------------------------------------------------------------------------------
+Validation rows whose text also appears in training: 0   PASS
+Rows of field_a.csv that appear in training: 0   PASS
+Repeated texts inside training: 26   (for your data audit)
+Training texts that also appear in the frozen test: 0   (decide what to do, and record it)
+-------------------------------------------------------------------------------------------------
+Leak check passed
 - How did you build the split: fraction, stratification, seed, and how repeats were kept on one side?
+
+- Split: 85/15, stratified by intent, random_state=42.
+- Final sizes: 8,451 train and 1,596 validation, including 100 OOS rows.
 - Does any training text also appear in the frozen test? If so, what will you do about it, and how will you report it?
+Record that 24 training rows overlapped with frozen-test text and were removed. The final check found zero train/frozen-test overlaps.
 
 ## 6. A 50-message read for label quality
 
