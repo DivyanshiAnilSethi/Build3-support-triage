@@ -1,7 +1,5 @@
 # keyword router - bank's current rules
 # usage: python src/keyword_router.py <input csv> <output csv>
-# keyword router - bank's current rules
-# usage: python src/keyword_router.py <input csv> <output csv>
 
 import sys
 import re
