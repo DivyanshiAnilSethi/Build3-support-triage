@@ -1,0 +1,193 @@
+{
+  "script": "python src/data.py audit --out data/audit_stats.json",
+  "seed": 20261207,
+  "normalisation": "lower-case, replace non-alphanumeric characters with spaces, then collapse whitespace",
+  "banking77_train_rows": 10003,
+  "banking77_train_rows_after_exact_frozen_overlap_removal": 9977,
+  "exact_normalised_frozen_overlap_rows_removed_before_split": 26,
+  "intent_counts": {
+    "Refund_not_showing_up": 162,
+    "activate_my_card": 159,
+    "age_limit": 110,
+    "apple_pay_or_google_pay": 126,
+    "atm_support": 87,
+    "automatic_top_up": 127,
+    "balance_not_updated_after_bank_transfer": 171,
+    "balance_not_updated_after_cheque_or_cash_deposit": 181,
+    "beneficiary_not_allowed": 156,
+    "cancel_transfer": 157,
+    "card_about_to_expire": 129,
+    "card_acceptance": 59,
+    "card_arrival": 153,
+    "card_delivery_estimate": 112,
+    "card_linking": 139,
+    "card_not_working": 112,
+    "card_payment_fee_charged": 187,
+    "card_payment_not_recognised": 168,
+    "card_payment_wrong_exchange_rate": 167,
+    "card_swallowed": 61,
+    "cash_withdrawal_charge": 177,
+    "cash_withdrawal_not_recognised": 160,
+    "change_pin": 122,
+    "compromised_card": 86,
+    "contactless_not_working": 35,
+    "country_support": 129,
+    "declined_card_payment": 153,
+    "declined_cash_withdrawal": 173,
+    "declined_transfer": 133,
+    "direct_debit_payment_not_recognised": 182,
+    "disposable_card_limits": 121,
+    "edit_personal_details": 121,
+    "exchange_charge": 121,
+    "exchange_rate": 112,
+    "exchange_via_app": 118,
+    "extra_charge_on_statement": 166,
+    "failed_transfer": 137,
+    "fiat_currency_support": 126,
+    "get_disposable_virtual_card": 97,
+    "get_physical_card": 106,
+    "getting_spare_card": 129,
+    "getting_virtual_card": 98,
+    "lost_or_stolen_card": 82,
+    "lost_or_stolen_phone": 121,
+    "order_physical_card": 120,
+    "passcode_forgotten": 105,
+    "pending_card_payment": 159,
+    "pending_cash_withdrawal": 143,
+    "pending_top_up": 149,
+    "pending_transfer": 148,
+    "pin_blocked": 115,
+    "receiving_money": 95,
+    "request_refund": 169,
+    "reverted_card_payment?": 161,
+    "supported_cards_and_currencies": 129,
+    "terminate_account": 108,
+    "top_up_by_bank_transfer_charge": 111,
+    "top_up_by_card_charge": 114,
+    "top_up_by_cash_or_cheque": 114,
+    "top_up_failed": 145,
+    "top_up_limits": 97,
+    "top_up_reverted": 146,
+    "topping_up_by_card": 103,
+    "transaction_charged_twice": 175,
+    "transfer_fee_charged": 172,
+    "transfer_into_account": 113,
+    "transfer_not_received_by_recipient": 171,
+    "transfer_timing": 128,
+    "unable_to_verify_identity": 102,
+    "verify_my_identity": 104,
+    "verify_source_of_funds": 113,
+    "verify_top_up": 126,
+    "virtual_card_not_working": 41,
+    "visa_or_mastercard": 135,
+    "why_verify_identity": 121,
+    "wrong_amount_of_cash_received": 180,
+    "wrong_exchange_rate_for_cash_withdrawal": 163
+  },
+  "queue_counts_train": {
+    "ACCOUNT": 1013,
+    "CARDS": 2390,
+    "CASH": 644,
+    "CHARGES": 2560,
+    "FRAUD": 799,
+    "TOPUPS": 1188,
+    "TRANSFERS": 1409
+  },
+  "queue_counts_frozen": {
+    "ACCOUNT": 360,
+    "CARDS": 840,
+    "CASH": 200,
+    "CHARGES": 680,
+    "FRAUD": 240,
+    "OUT_OF_SCOPE": 300,
+    "TOPUPS": 360,
+    "TRANSFERS": 400
+  },
+  "message_length_words": {
+    "shortest": 2,
+    "median": 10,
+    "p95": 29,
+    "longest": 79
+  },
+  "shortest_examples": [
+    {
+      "words": 2,
+      "intent": "cancel_transfer",
+      "text": "Cancel Transaction"
+    },
+    {
+      "words": 2,
+      "intent": "passcode_forgotten",
+      "text": "Lost password"
+    },
+    {
+      "words": 2,
+      "intent": "country_support",
+      "text": "Supported countries"
+    },
+    {
+      "words": 2,
+      "intent": "declined_transfer",
+      "text": "Transfer declined."
+    },
+    {
+      "words": 2,
+      "intent": "passcode_forgotten",
+      "text": "passcode retrieval"
+    }
+  ],
+  "longest_examples": [
+    {
+      "words": 79,
+      "intent": "unable_to_verify_identity",
+      "text": "Hearing back from us regarding your important verification results may take 10 minutes to one hour time.  If verification results do fail, double-check to make sure all of your images are clear --  make sure your photos have no glare or blurring. Note: These photos need to be readable as well.  You also need to be 18 years of age or older.  You must be a resident of Switzerland or the European Economic Area to open a new account."
+    },
+    {
+      "words": 78,
+      "intent": "transfer_fee_charged",
+      "text": "Hi! I'm a university student studying abroad and I noticed that when I was trying to cross-reference my budget for this month that there were extra fees I was not expecting. Why is that? I've had this account for years and I haven't had any trouble so far, it might not even be on your all's end since I'm still new to international travel and finance, but I wanted to double check in case a mistake was made!"
+    },
+    {
+      "words": 75,
+      "intent": "unable_to_verify_identity",
+      "text": "Hearing about your verification results from us may take anywhere from 10 minutes to approximately one hour.  If this verification has in fact, failed, double-check to make sure that your images are clear.  Also make sure that your document photos have no blur or glare. They need to be readable.  You must also be 18 years of age or older and be a resident of Switzerland or the European Economic Area to open an account."
+    },
+    {
+      "words": 70,
+      "intent": "unable_to_verify_identity",
+      "text": "It can take between 10 minutes to an hour before you hear back from us about the verification result.  Please try again if your verification fails.  Make sure you double check that images are clear and all document photos are readable without blur or glare. You have to be 18 or older and live in the European Economic area or live in Switzerland to be able to open an account."
+    },
+    {
+      "words": 70,
+      "intent": "unable_to_verify_identity",
+      "text": "You will hear back from us about your verification results in 10 minutes to a one hour timeframe.  If these verification results do fail, please double-check to make sure your images are clear and have no glare or blur; your photos need to be fully readable.  You need to be 18 years of age or older and a resident of Switzerland or the European Economic Area to create an account."
+    }
+  ],
+  "normalised_duplicate_groups": 31,
+  "normalised_duplicate_rows_beyond_first": 31,
+  "normalised_label_conflicts": 1,
+  "conflicting_examples": [
+    {
+      "text": "Has my top up gone through?",
+      "intents": [
+        "pending_top_up",
+        "top_up_reverted"
+      ]
+    }
+  ],
+  "banking77_intents_in_client_map": 77,
+  "indian_context_term_message_counts": {
+    "upi": 4,
+    "kyc": 0,
+    "rupee": 0,
+    "rupees": 0,
+    "inr": 0,
+    "aadhaar": 0,
+    "aadhar": 0,
+    "gpay": 0,
+    "phonepe": 0,
+    "paytm": 0,
+    "neft": 0,
+    "imps": 0
+  }
+}
