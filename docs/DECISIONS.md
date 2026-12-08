@@ -1,5 +1,3 @@
-TEMPLATE: delete this line when you fill this file.
-
 # Decision log
 
 Write each decision on the day you take it, with the numbers that decided it. Each entry follows PROVE, the framework to do from the brief (our construction): which split the numbers came from, what the reference was, the one change, where it was verified, and what you decided. An entry without numbers is an opinion, and the strict PM will say so.
