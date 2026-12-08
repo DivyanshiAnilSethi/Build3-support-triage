@@ -17,6 +17,7 @@ Rules:
 |---|---|---|---|---|
 | DEC-001 | 7 Dec 2026 | Remove exact normalised train/frozen-test text overlaps before splitting; keep remaining duplicate groups together | Riya Hariya | Nitish Varma |
 | DEC-002 | 7 Dec | Keyword router is our reference: 24.0% misroutes, 45 of 119 fraud wrong | Divyanshi Sethi | Nitish Varma |
+| DEC-003 | 8 Dec | Baseline operating point: threshold 0.5 + fraud rule 0.2 (all five terms pass on validation) | Divyanshi Sethi | Nitish Varma |
 
 ## Entry format
 
