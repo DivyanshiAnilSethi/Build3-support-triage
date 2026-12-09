@@ -1,5 +1,3 @@
-TEMPLATE: delete this line when you fill this file.
-
 # Decision log
 
 Write each decision on the day you take it, with the numbers that decided it. Each entry follows PROVE, the framework to do from the brief (our construction): which split the numbers came from, what the reference was, the one change, where it was verified, and what you decided. An entry without numbers is an opinion, and the strict PM will say so.
@@ -17,6 +15,7 @@ Rules:
 |---|---|---|---|---|
 | DEC-001 | 7 Dec 2026 | Remove exact normalised train/frozen-test text overlaps before splitting; keep remaining duplicate groups together | Riya Hariya | Nitish Varma |
 | DEC-002 | 7 Dec | Keyword router is our reference: 24.0% misroutes, 45 of 119 fraud wrong | Divyanshi Sethi | Nitish Varma |
+| DEC-003 | 8 Dec | Baseline operating point: threshold 0.5 + fraud rule 0.2 (all five terms pass on validation) | Divyanshi Sethi | Nitish Varma |
 
 ## Entry format
 
