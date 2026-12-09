@@ -16,6 +16,7 @@ Rules:
 | DEC-001 | 7 Dec 2026 | Remove exact normalised train/frozen-test text overlaps before splitting; keep remaining duplicate groups together | Riya Hariya | Nitish Varma |
 | DEC-002 | 7 Dec | Keyword router is our reference: 24.0% misroutes, 45 of 119 fraud wrong | Divyanshi Sethi | Nitish Varma |
 | DEC-003 | 8 Dec | Baseline operating point: threshold 0.5 + fraud rule 0.2 (all five terms pass on validation) | Divyanshi Sethi | Nitish Varma |
+| DEC-004 | 9 Dec | Keyword router re-scored on the rebuilt split: 22.5% misroutes, 34 of 119 fraud wrong, Rs 52,406 (updates DEC-002) | Divyanshi Sethi | Riya Hariya |
 
 ## Entry format
 
@@ -51,3 +52,29 @@ Rules:
 - **Alternatives eliminated:** none; this records the reference, not a choice between options.
 - **E, Explain and record:** client claim 1 said about 1 in 5 messages (20%) is misrouted. We measure 24.0%, about 1 in 4, so the claim is roughly right and slightly optimistic. The router fails 3 of the 5 terms. Its cost is mostly fraud: 45 fraud misroutes at Rs 2,000 each are about Rs 56,400 of the Rs 66,642 per 1,000 (about 85%). Our model must catch fraud first.
 - **What would change this decision:** if field sample A shows a very different misroute rate, we report both and say the router's quality depends on how customers write.
+
+### DEC-003 Baseline operating point: threshold 0.5 + fraud rule 0.2
+
+- **Date and owner:** Tue 8 Dec (entry written 9 Dec), Divyanshi Sethi. **Reviewed by:** Nitish Varma, in pull request #8.
+- **P, Partition:** rebuilt validation split `data/splits/val.csv` (1,595 messages: 119 fraud, 100 out of scope), from the Data owner's rebuild (DEC-001). Model trained on `data/splits/train.csv` (8,582 messages) only.
+- **R, Reference first:** keyword router on the same split: 34 of 119 fraud in a wrong queue, 22.5% misroutes, Rs 52,406 per 1,000, fails 3 of 5 terms (`results/val/keyword.json`, DEC-004).
+- **O, One change:** word TF-IDF (1–2 grams) + logistic regression (C=10), intent probabilities summed into queue probabilities. A message goes to HUMAN if its top queue probability is below 0.5, or if its FRAUD probability is at least 0.2 but FRAUD is not the top queue. Result: 0 of 119 fraud wrong, 5 of 100 out of scope auto-routed, 26 of 1,353 misroutes (1.9%), 84.8% auto-routed, Rs 2,473 per 1,000, all 5 terms pass (`results/val/baseline.json`). Settings in `src/settings.py`; full sweep in `results/baseline_tradeoff.csv` and `results/baseline_tradeoff.png`.
+- **V, Verified where we did not tune:** 5-fold cross-validation on train with the same settings: mean intent accuracy 87.5% (range 86.6–88.2%), close to val 88.2%, so the val result is not a lucky split. Field sample A: to be scored. Re-run on main after the rebuilt split was committed: same numbers.
+- **Alternatives eliminated** (all from `results/baseline_tradeoff.csv`):
+  - threshold 0.5, no fraud rule: 2 fraud messages in a wrong queue (fraud probability 0.243 and 0.248), fails the fraud term, Rs 5,001 per 1,000;
+  - threshold 0.5 + fraud rule 0.05: passes, but sends more messages to people, Rs 2,952 per 1,000;
+  - threshold 0.65, no fraud rule: Rs 3,245 per 1,000, more human reads than the chosen point;
+  - threshold 0.5 + fraud rule 0.3: the rule no longer catches the two fraud messages above, fails the fraud term.
+- **E, Explain and record:** threshold 0.5 + fraud rule 0.2 is the cheapest setting in the sweep that passes all five terms. The fraud rule is needed because a threshold alone leaves 2 fraud messages in wrong queues, and each costs Rs 2,000. Caveat: the setting was chosen on validation, so Rs 2,473 is slightly optimistic; we expect the frozen test to be a little worse.
+- **What would change this decision:** a fraud message in a wrong queue on field sample A, or an auto-routed share near 70%, would make us raise the threshold or lower the fraud rule.
+
+### DEC-004 Keyword router re-scored on the rebuilt split (updates DEC-002)
+
+- **Date and owner:** Wed 9 Dec, Divyanshi Sethi. **Reviewed by:** Riya Hariya.
+- **P, Partition:** rebuilt validation split `data/splits/val.csv` (1,595 messages: 119 fraud, 100 out of scope), now on main (DEC-001). DEC-002 used the earlier 1,596-message split.
+- **R, Reference first:** DEC-002 on the earlier split: 45 of 119 fraud wrong, 280 of 1,166 misroutes (24.0%), 73.1% auto-routed, Rs 66,642 per 1,000.
+- **O, One change:** no change to the router or its rules; only re-scored on the rebuilt split. Result: 34 of 119 fraud wrong (FAIL), 2 of 100 out of scope auto-routed (PASS), 267 of 1,186 misroutes, 22.5% (FAIL), 74.4% auto-routed (PASS), Rs 52,406 per 1,000 (FAIL) (`results/val/keyword.json`).
+- **V, Verified where we did not tune:** the router has no settings to tune. Field sample A: to be scored.
+- **Alternatives eliminated:** keep the DEC-002 numbers as the reference (rejected: they no longer match the data on main).
+- **E, Explain and record:** the rebuilt split is now the reference for every comparison. The router still fails 3 of 5 terms, and client claim 1 (about 1 in 5 misrouted) still roughly holds at 22.5%. Fraud is still most of the cost: 34 × Rs 2,000 per 1,595 messages is about Rs 42,600 of the Rs 52,406 per 1,000. The baseline (DEC-003) on the same split costs Rs 2,473, about 21 times less.
+- **What would change this decision:** any further change to the split or to `client/keyword_rules.csv` means re-scoring.
