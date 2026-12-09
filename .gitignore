@@ -15,3 +15,10 @@ __pycache__/
 
 # Evidence bundle from tools/snapshot.py: regenerate it, do not commit it
 snapshot.md
+
+# Per-setting prediction dumps are reproducible from the sweep summary CSVs.
+results/val/*_sweep/
+results/val/sweep_*/
+results/val/*oos_weight_5.*
+results/neural_mlp_loss_oos_weight_5.*
+models/*oos_weight_5.*

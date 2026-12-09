@@ -17,6 +17,7 @@ Rules:
 | DEC-002 | 7 Dec | Keyword router is our reference: 24.0% misroutes, 45 of 119 fraud wrong | Divyanshi Sethi | Nitish Varma |
 | DEC-003 | 8 Dec | Baseline operating point: threshold 0.5 + fraud rule 0.2 (all five terms pass on validation) | Divyanshi Sethi | Nitish Varma |
 | DEC-004 | 9 Dec | Keyword router re-scored on the rebuilt split: 22.5% misroutes, 34 of 119 fraud wrong, Rs 52,406 (updates DEC-002) | Divyanshi Sethi | Riya Hariya |
+| DEC-005 | 10 Dec 2026 | Select the weight-5 TF-IDF MLP as the validation-selected neural candidate | Nitish Varma | Divyanshi Sethi |
 
 ## Entry format
 
@@ -78,3 +79,17 @@ Rules:
 - **Alternatives eliminated:** keep the DEC-002 numbers as the reference (rejected: they no longer match the data on main).
 - **E, Explain and record:** the rebuilt split is now the reference for every comparison. The router still fails 3 of 5 terms, and client claim 1 (about 1 in 5 misrouted) still roughly holds at 22.5%. Fraud is still most of the cost: 34 × Rs 2,000 per 1,595 messages is about Rs 42,600 of the Rs 52,406 per 1,000. The baseline (DEC-003) on the same split costs Rs 2,473, about 21 times less.
 - **What would change this decision:** any further change to the split or to `client/keyword_rules.csv` means re-scoring.
+
+### DEC-005 Select the weight-5 TF-IDF MLP as the validation-selected neural candidate
+
+- **Date and owner:** 10 Dec 2026, Nitish Varma. **Reviewed by:** Divyanshi Sethi.
+- **P, Partition:** fixed validation split `data/splits/val.csv` (1,595 messages: 119 fraud and 100 out of scope), trained on `data/splits/train.csv` (8,582 rows). No Field A or frozen-test labels were used to select the operating point.
+- **R, Reference first:** TF-IDF + Logistic Regression at threshold 0.50 and fraud guard 0.20: 1,353 of 1,595 auto-routed (84.83%), 26 of 1,353 misroutes (1.92%), 0 of 119 fraud wrong, 5 of 100 OOS auto-routed, Rs 2,472.73 per 1,000; all five terms pass (`results/val/baseline.json`, DEC-003).
+- **O, One change:** select the TF-IDF word unigram/bigram MLP (256 hidden units, dropout 0.5, OOS training weight 5) at threshold 0.60, fraud guard 0.05, and OOS cutoff 0.00. It auto-routes 1,427 of 1,595 (89.47%), with 34 of 1,427 misroutes (2.38%), 0 of 119 fraud wrong, 5 of 100 OOS auto-routed, and Rs 2,116.61 per 1,000; all five terms pass (`results/val/neural_mlp.json`). The comparison is in `results/val/model_comparison.csv`.
+- **V, Verified where we did not tune:** the existing Field A check for this weight-5 MLP reports 230 of 360 auto-routed (63.89%), 28 of 230 misroutes (12.17%), 5 of 90 fraud wrong, and Rs 35,222.22 per 1,000; it fails the applicable terms (`results/field/neural_mlp_field_a.json`). This is a generalization warning, not a tuning signal; the operating point remains selected on validation.
+- **Alternatives eliminated** (validation numbers):
+  - TF-IDF + Logistic Regression at threshold 0.50 and fraud guard 0.20: Rs 2,472.73 per 1,000 and 84.83% auto-routed (`results/val/baseline.json`);
+  - the same MLP at threshold 0.70, fraud guard 0.10, OOS cutoff 0.00: Rs 2,149.22 per 1,000 and 88.15% auto-routed (`results/val/neural_mlp_sweep.csv`);
+  - packed bidirectional LSTM at threshold 0.60, fraud guard 0.05, OOS cutoff 0.02: Rs 2,282.13 per 1,000, 89.97% auto-routed, and 2.9965% misroutes (`results/val/neural_lstm.json`).
+- **E, Explain and record:** the weight-5 MLP is the lowest-cost passing neural candidate in the validation sweep and improves on the logistic-regression baseline's cost and auto-route share while staying below the 3% misroute limit. Keep it as the validation-selected candidate; the Field A result shows that validation performance does not transfer cleanly to customer-style messages.
+- **What would change this decision:** a teammate review identifying a better passing validation point, or new independently labelled data showing the MLP's field errors can be reduced without using Field A to tune this validation-selected setting.
