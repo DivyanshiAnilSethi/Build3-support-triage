@@ -1,0 +1,31 @@
+id,text,gold_queue,predicted_queue,confidence,error_type
+VA01540,where do black holes come from,OUT_OF_SCOPE,ACCOUNT,0.9879,oos_auto_route
+VA01562,are there any cybersecurity jobs available in pittsburgh,OUT_OF_SCOPE,ACCOUNT,0.889,oos_auto_route
+VA01566,how many countries in the world are democracies,OUT_OF_SCOPE,ACCOUNT,0.9944,oos_auto_route
+VA01585,where do eggs come from,OUT_OF_SCOPE,ACCOUNT,0.9879,oos_auto_route
+VA01595,why is there fake news,OUT_OF_SCOPE,CHARGES,0.812,oos_auto_route
+VA00044,Help me access the card I already got so I can information from it.,CARDS,FRAUD,0.6143,other_wrong_queue
+VA00099,What is this fee debit on my account?,CHARGES,FRAUD,0.8533,other_wrong_queue
+VA00131,There is a withdrawal waiting.,CASH,FRAUD,0.8017,other_wrong_queue
+VA00434,I want to use a payment card to top up my account. How can I do this?,CARDS,TOPUPS,0.8567,other_wrong_queue
+VA00573,I can't do the verification.,ACCOUNT,TOPUPS,0.9503,other_wrong_queue
+VA00781,I purchases several items today. Why are they still showing pending?,CHARGES,TRANSFERS,0.6041,other_wrong_queue
+VA00785,I tried to make a payment with my card and it was declined. Why is it pending?,CHARGES,CARDS,0.9511,other_wrong_queue
+VA00841,Why did my payment get declined?,TRANSFERS,CARDS,0.9851,other_wrong_queue
+VA00846,Why does my card continually get declined? I thought I had enough money in there but I've tried several times now and it still isn't working.,TRANSFERS,CARDS,0.867,other_wrong_queue
+VA00891,Is there an issue with my card payment as it has not gone through.,CARDS,CHARGES,0.9226,other_wrong_queue
+VA00903,Why is it taking so long for my pending transaction to post as cleared?,TRANSFERS,CHARGES,0.7201,other_wrong_queue
+VA00912,I have a trasnger that is pending and wondered about it.,TRANSFERS,CHARGES,0.6691,other_wrong_queue
+VA00938,I was removing a dollar amount from my account and now don't have access to my card.,CASH,FRAUD,0.7543,other_wrong_queue
+VA00985,Where is my top-up generated from?,ACCOUNT,TOPUPS,0.9967,other_wrong_queue
+VA01020,Why did my payment not go through why did it cancel?,CHARGES,CARDS,0.8617,other_wrong_queue
+VA01068,My card isn't letting me purchase something and I wanted to know why.,TRANSFERS,CHARGES,0.7803,other_wrong_queue
+VA01141,What are the steps for  making a transfer for topping up?,TRANSFERS,CHARGES,0.8094,other_wrong_queue
+VA01173,How much would an extra card cost?,CARDS,CHARGES,0.6421,other_wrong_queue
+VA01191,What types of top-up methods do you accept?,TOPUPS,CARDS,0.9865,other_wrong_queue
+VA01371,Is there a fee for adding funds with a credit card?,CHARGES,CARDS,0.8174,other_wrong_queue
+VA01398,Why am I charged to get money from the ATM?,CHARGES,CASH,0.6931,other_wrong_queue
+VA01401,"This is not right, I was told I could take out cash at the ATM for free?",CHARGES,CASH,0.978,other_wrong_queue
+VA01402,How come I got to pay to get my money from the ATM?,CHARGES,CASH,0.9469,other_wrong_queue
+VA01450,how do I get top up to work for my card,CARDS,TOPUPS,0.7173,other_wrong_queue
+VA01479,Can the card be mailed to Europe?,ACCOUNT,CARDS,0.9475,other_wrong_queue

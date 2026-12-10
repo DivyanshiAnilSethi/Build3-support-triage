@@ -26,10 +26,10 @@ NN_MAX_EPOCHS = 30
 NN_PATIENCE = 3
 NN_OOS_WEIGHT = 5
 
-# Initial operating point. Select the final values from the validation sweep.
+# Validation-selected operating point (including the OOS guard).
 NN_THRESHOLD = 0.6
 NN_FRAUD_P = 0.05
-NN_OOS_P = 0
+NN_OOS_P = 0.02
 
 NN_SWEEP_THRESHOLDS = [0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 NN_SWEEP_FRAUD_P = [0, 0.05, 0.1, 0.2]

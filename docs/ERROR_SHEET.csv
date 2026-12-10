@@ -1,27 +1,31 @@
 id,text,gold_queue,predicted_queue,confidence,cause_tag,note,reviewer
-VA00985,Where is my top-up generated from?,ACCOUNT,TOPUPS,0.9696,,,
-VA01566,how many countries in the world are democracies,OUT_OF_SCOPE,ACCOUNT,0.9359,,,
-VA01138,What currencies can I use to top up my account?,TRANSFERS,CARDS,0.9118,,,
-VA00841,Why did my payment get declined?,TRANSFERS,CARDS,0.8952,,,
-VA01540,where do black holes come from,OUT_OF_SCOPE,ACCOUNT,0.8575,,,
-VA01585,where do eggs come from,OUT_OF_SCOPE,ACCOUNT,0.8575,,,
-VA01191,What types of top-up methods do you accept?,TOPUPS,CARDS,0.8259,,,
-VA01398,Why am I charged to get money from the ATM?,CHARGES,CASH,0.7831,,,
-VA01401,"This is not right, I was told I could take out cash at the ATM for free?",CHARGES,CASH,0.7808,,,
-VA01218,how much does a card cost and why do you charge me,CARDS,CHARGES,0.7793,,,
-VA01402,How come I got to pay to get my money from the ATM?,CHARGES,CASH,0.7573,,,
-VA00891,Is there an issue with my card payment as it has not gone through.,CARDS,CHARGES,0.7406,,,
-VA01137,What transfer methods do you accept?,TRANSFERS,CARDS,0.7262,,,
-VA00785,I tried to make a payment with my card and it was declined. Why is it pending?,CHARGES,CARDS,0.716,,,
-VA00901,My payment shows that it is pending will I be charged more money?,TRANSFERS,CHARGES,0.7083,,,
-VA01020,Why did my payment not go through why did it cancel?,CHARGES,CARDS,0.6941,,,
-VA00573,I can't do the verification.,ACCOUNT,TOPUPS,0.6861,,,
-VA00099,What is this fee debit on my account?,CHARGES,FRAUD,0.6749,,,
-VA00434,I want to use a payment card to top up my account. How can I do this?,CARDS,TOPUPS,0.6541,,,
-VA01562,are there any cybersecurity jobs available in pittsburgh,OUT_OF_SCOPE,ACCOUNT,0.6299,,,
-VA00131,There is a withdrawal waiting.,CASH,FRAUD,0.6253,,,
-VA00903,Why is it taking so long for my pending transaction to post as cleared?,TRANSFERS,CHARGES,0.534,,,
-VA01141,What are the steps for  making a transfer for topping up?,TRANSFERS,CHARGES,0.5284,,,
-VA00115,There should be a cash withdrawal that I haven't seen yet.,CASH,FRAUD,0.5267,,,
-VA01479,Can the card be mailed to Europe?,ACCOUNT,CARDS,0.5157,,,
-VA01595,why is there fake news,OUT_OF_SCOPE,CHARGES,0.5137,,,
+VA00985,Where is my top-up generated from?,ACCOUNT,TOPUPS,0.9967,two_queues,Top-up origin and source-of-funds/account wording overlap.,Pending teammate review
+VA01566,how many countries in the world are democracies,OUT_OF_SCOPE,ACCOUNT,0.9944,oos_as_banking,"General knowledge question, unrelated to banking.",Pending teammate review
+VA01138,What currencies can I use to top up my account?,TRANSFERS,CARDS,0.9893,two_queues,Question combines currency support with topping up an account.,Pending teammate review
+VA01540,where do black holes come from,OUT_OF_SCOPE,ACCOUNT,0.9879,oos_as_banking,"Black-hole question, unrelated to banking.",Pending teammate review
+VA01585,where do eggs come from,OUT_OF_SCOPE,ACCOUNT,0.9879,oos_as_banking,"Question about eggs, unrelated to banking.",Pending teammate review
+VA01191,What types of top-up methods do you accept?,TOPUPS,CARDS,0.9865,two_queues,Asks which top-up methods are accepted; card support and top-up methods overlap.,Pending teammate review
+VA00841,Why did my payment get declined?,TRANSFERS,CARDS,0.9851,two_queues,Declined payment lacks enough context to distinguish a card payment from a transfer.,Pending teammate review
+VA01401,"This is not right, I was told I could take out cash at the ATM for free?",CHARGES,CASH,0.978,two_queues,ATM cash withdrawal and its fee both determine the queue.,Pending teammate review
+VA01218,how much does a card cost and why do you charge me,CARDS,CHARGES,0.9674,two_queues,Physical-card order and card cost/fee both appear in the message.,Pending teammate review
+VA00785,I tried to make a payment with my card and it was declined. Why is it pending?,CHARGES,CARDS,0.9511,two_queues,Declined card payment is also described as pending.,Pending teammate review
+VA00573,I can't do the verification.,ACCOUNT,TOPUPS,0.9503,other,Very short verification failure; no evidence supports the predicted top-up queue.,Pending teammate review
+VA01479,Can the card be mailed to Europe?,ACCOUNT,CARDS,0.9475,two_queues,Card delivery eligibility by country overlaps ACCOUNT and CARDS.,Pending teammate review
+VA01402,How come I got to pay to get my money from the ATM?,CHARGES,CASH,0.9469,two_queues,ATM cash withdrawal and its fee both determine the queue.,Pending teammate review
+VA00891,Is there an issue with my card payment as it has not gone through.,CARDS,CHARGES,0.9226,two_queues,Card payment failure could be CARDS or CHARGES under the queue definitions.,Pending teammate review
+VA01562,are there any cybersecurity jobs available in pittsburgh,OUT_OF_SCOPE,ACCOUNT,0.889,oos_as_banking,"Cybersecurity job question, unrelated to banking support.",Pending teammate review
+VA01137,What transfer methods do you accept?,TRANSFERS,CARDS,0.8824,two_queues,Question asks about transfer methods supported by the service.,Pending teammate review
+VA00846,Why does my card continually get declined? I thought I had enough money in there but I've tried several times now and it still isn't working.,TRANSFERS,CARDS,0.867,two_queues,Declined card purchase could fit card failure or declined transfer wording.,Pending teammate review
+VA01020,Why did my payment not go through why did it cancel?,CHARGES,CARDS,0.8617,two_queues,Cancelled/reverted payment is described without enough detail to separate card from charge handling.,Pending teammate review
+VA00434,I want to use a payment card to top up my account. How can I do this?,CARDS,TOPUPS,0.8567,two_queues,Card payment used as a top-up method; CARDS and TOPUPS overlap.,Pending teammate review
+VA00099,What is this fee debit on my account?,CHARGES,FRAUD,0.8533,other,Fee debit is not reported as unauthorised; model appears to overreact to debit/fraud terms.,Pending teammate review
+VA00901,My payment shows that it is pending will I be charged more money?,TRANSFERS,CHARGES,0.842,two_queues,Pending transfer and possible extra charge appear together.,Pending teammate review
+VA01371,Is there a fee for adding funds with a credit card?,CHARGES,CARDS,0.8174,two_queues,Asks about a fee specifically for topping up with a card.,Pending teammate review
+VA01595,why is there fake news,OUT_OF_SCOPE,CHARGES,0.812,oos_as_banking,"Fake-news question, unrelated to banking.",Pending teammate review
+VA01141,What are the steps for  making a transfer for topping up?,TRANSFERS,CHARGES,0.8094,two_queues,Combines transfer steps with topping up.,Pending teammate review
+VA00131,There is a withdrawal waiting.,CASH,FRAUD,0.8017,other,A pending withdrawal is not described as unrecognised; FRAUD prediction is unsupported.,Pending teammate review
+VA01068,My card isn't letting me purchase something and I wanted to know why.,TRANSFERS,CHARGES,0.7803,label_noise,Gold intent beneficiary_not_allowed conflicts with the card-purchase failure described in the text.,Pending teammate review
+VA00938,I was removing a dollar amount from my account and now don't have access to my card.,CASH,FRAUD,0.7543,two_queues,Cash withdrawal and subsequent loss of card access could require different queues.,Pending teammate review
+VA00903,Why is it taking so long for my pending transaction to post as cleared?,TRANSFERS,CHARGES,0.7201,two_queues,Pending transaction posting/clearing overlaps transfer status and charge handling.,Pending teammate review
+VA01450,how do I get top up to work for my card,CARDS,TOPUPS,0.7173,two_queues,Apple Pay/Google Pay support and getting a top-up to work are both plausible.,Pending teammate review
+VA01398,Why am I charged to get money from the ATM?,CHARGES,CASH,0.6931,two_queues,ATM cash withdrawal and its fee both determine the queue.,Pending teammate review

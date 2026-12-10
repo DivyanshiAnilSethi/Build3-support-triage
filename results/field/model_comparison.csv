@@ -1,0 +1,4 @@
+split,model,operating_point,n,auto_routed,auto_pct,misroutes,misroute_pct,fraud_wrong,oos_auto,cost_per_1000,all_terms_pass
+field_a,TF-IDF + Logistic Regression,"threshold 0.50, fraud guard 0.20",360,175,48.61,19,10.86,6/90,0/0,41611.11,False
+field_a,Mean EmbeddingBag,"threshold 0.90, fraud guard 0.00",360,151,41.94,19,12.58,8/90,0/0,53522.22,False
+field_a,LSTM (stretch),"threshold 0.90, fraud guard 0.00",360,166,46.11,16,9.64,8/90,0/0,52688.89,False
