@@ -11,26 +11,26 @@ Rules:
 
 ## Index
 
-| ID | Date | Decision in one line | Owner | Reviewed by |
-|---|---|---|---|---|
-| DEC-001 | 7 Dec 2026 | Remove exact normalised train/frozen-test text overlaps before splitting; keep remaining duplicate groups together | Riya Hariya | Nitish Varma |
-| DEC-002 | 7 Dec | Keyword router is our reference: 24.0% misroutes, 45 of 119 fraud wrong | Divyanshi Sethi | Nitish Varma |
-| DEC-003 | 8 Dec | Baseline operating point: threshold 0.5 + fraud rule 0.2 (all five terms pass on validation) | Divyanshi Sethi | Nitish Varma |
-| DEC-004 | 9 Dec | Keyword router re-scored on the rebuilt split: 22.5% misroutes, 34 of 119 fraud wrong, Rs 52,406 (updates DEC-002) | Divyanshi Sethi | Riya Hariya |
-| DEC-005 | 10 Dec 2026 | Select the weight-5 TF-IDF MLP as the validation-selected neural candidate | Nitish Varma | Divyanshi Sethi |
+| ID      | Date        | Decision in one line                                                                                               | Owner           | Reviewed by     |
+| ------- | ----------- | ------------------------------------------------------------------------------------------------------------------ | --------------- | --------------- |
+| DEC-001 | 7 Dec 2026  | Remove exact normalised train/frozen-test text overlaps before splitting; keep remaining duplicate groups together | Riya Hariya     | Nitish Varma    |
+| DEC-002 | 7 Dec       | Keyword router is our reference: 24.0% misroutes, 45 of 119 fraud wrong                                            | Divyanshi Sethi | Nitish Varma    |
+| DEC-003 | 8 Dec       | Baseline operating point: threshold 0.5 + fraud rule 0.2 (all five terms pass on validation)                       | Divyanshi Sethi | Nitish Varma    |
+| DEC-004 | 9 Dec       | Keyword router re-scored on the rebuilt split: 22.5% misroutes, 34 of 119 fraud wrong, Rs 52,406 (updates DEC-002) | Divyanshi Sethi | Riya Hariya     |
+| DEC-005 | 10 Dec 2026 | Select the weight-5 TF-IDF MLP as the validation-selected neural candidate                                         | Nitish Varma    | Divyanshi Sethi |
 
 ## Entry format
 
 ### DEC-000 Cap message length at 64 tokens (EXAMPLE: the decision and its numbers are invented and unrelated to your client terms)
 
-- **Date and owner:** <day>, <name>. **Reviewed by:** <name>, in pull request <#n>.
-- **P, Partition:** numbers from validation split v1, `data/splits/val.csv`, unchanged since commit <hash>.
+- **Date and owner:** <day></day>, <name></name>. **Reviewed by:** <name></name>, in pull request <#n>.
+- **P, Partition:** numbers from validation split v1, `data/splits/val.csv`, unchanged since commit <hash></hash>.
 - **R, Reference first:** no cap: 2.4 seconds per epoch, validation loss 0.61 (`results/val/nocap.json`).
 - **O, One change:** cap at 64 tokens: 1.6 seconds per epoch, validation loss 0.61 (`results/val/cap64.json`).
 - **V, Verified where we did not tune:** field sample A: no change in the share of messages auto-routed.
 - **Alternatives eliminated:** cap at 16 tokens (validation loss 0.70, cuts the end off 9% of messages); cap at 128 tokens (2.3 seconds per epoch, no gain over 64).
 - **E, Explain and record:** cap at 64 tokens. It saves a third of the training time and loses nothing we can measure. We revisit it if the bank's own messages turn out longer than the training data.
-- **What would change this decision:** <the result that would reopen it>.
+- **What would change this decision:** <the result that would reopen it></the>.
 
 ### DEC-001 Protect the fixed split from exact frozen-test text overlap
 
@@ -93,3 +93,25 @@ Rules:
   - packed bidirectional LSTM at threshold 0.60, fraud guard 0.05, OOS cutoff 0.02: Rs 2,282.13 per 1,000, 89.97% auto-routed, and 2.9965% misroutes (`results/val/neural_lstm.json`).
 - **E, Explain and record:** the weight-5 MLP is the lowest-cost passing neural candidate in the validation sweep and improves on the logistic-regression baseline's cost and auto-route share while staying below the 3% misroute limit. Keep it as the validation-selected candidate; the Field A result shows that validation performance does not transfer cleanly to customer-style messages.
 - **What would change this decision:** a teammate review identifying a better passing validation point, or new independently labelled data showing the MLP's field errors can be reduced without using Field A to tune this validation-selected setting.
+
+### DEC-006 Add a small out-of-scope guard to the MLP
+
+- **Date and owner:** 10 Dec 2026, Nitish Varma. **Reviewed by:** Divyanshi Sethi.
+- **P, Partition:** the fixed validation split `data/splits/val.csv` (1,595 messages: 119 fraud and 100 out of scope). The error sample is the 30 highest-confidence auto-routed misroutes, ties ordered by ID, exported from the reference MLP predictions at OOS cutoff 0.00 and recorded in `docs/ERROR_SHEET.csv`. First-pass tags: 21 `two_queues`, 5 `oos_as_banking`, 3 `other`, and 1 `label_noise`; independent teammate review remains pending.
+- **R, Reference first:** MLP threshold 0.60, fraud guard 0.05, OOS cutoff 0.00: 1,427 auto-routed (89.47%), 34 misroutes (2.38%), 5 of 100 OOS auto-routed, 0 of 119 fraud wrong, Rs 2,116.61 per 1,000 (`results/val/neural_mlp_before_oos_guard.json`).
+- **O, One change:** lower the MLP's OOS probability cutoff to 0.02; keep the model weights, threshold, and fraud guard fixed. This sends messages with modest OOS probability to HUMAN.
+- **V, Verified where we did not tune:** validation only, scored with the unchanged `client/accept.py`: 1,373 auto-routed (86.08%), 30 misroutes (2.18%), 3 of 100 OOS auto-routed, 0 of 119 fraud wrong, Rs 2,422.57 per 1,000; all five validation terms pass (`results/val/neural_mlp.json`). The five previously auto-routed OOS examples in the top-30 review fell to three; automation remains above the 70% floor. Field A and the frozen test were not used to select this cutoff.
+- **Alternatives eliminated:** keep cutoff 0.00 (cheapest, but 5 OOS auto-routes); cutoff 0.05 (4 OOS auto-routes and Rs 2,194.36 per 1,000 in the same validation sweep); cutoff 0.02 is chosen to reduce the OOS errors further while still passing all validation terms.
+- **E, Explain and record:** set `NN_OOS_P = 0.02` in `src/settings.py`. This is an operating-point adjustment, not a fix for the MLP's training/validation loss gap. Keep the epoch-16 checkpoint and report the Field A generalization failure separately.
+- **What would change this decision:** a frozen-test failure, a teammate's independent review of the 30 tags, or newly labelled customer-style data showing the cutoff harms useful in-scope routing.
+
+### DEC-007 Keep weight decay at zero after the MLP tuning sweep
+
+- **Date and owner:** 11 Dec 2026, Nitish Varma. **Reviewed by:** Divyanshi Sethi.
+- **P, Partition:** fixed `data/splits/train.csv` and `data/splits/val.csv`; seed 42. The TF-IDF MLP architecture, dropout 0.5, OOS weight 5, early-stopping patience 3, and routing point (threshold 0.60, fraud guard 0.05, OOS cutoff 0.02) stayed fixed. Only Adam weight decay changed.
+- **R, Reference first:** weight decay 0 reached best validation loss 0.5032 at epoch 16; validation scored 1,373/1,595 auto-routed, 30 misroutes, 3/100 OOS auto-routed, zero fraud wrong, and Rs 2,422.57 per 1,000 (`results/experiments/mlp_weight_decay/reference_score.json`).
+- **O, One change:** compared weight decay 0.00001, 0.0001, and 0.001, each with the same seed and early stopping. Best validation losses were 0.5245 at epoch 14, 0.6085 at epoch 10, and 1.0891 at epoch 15, respectively. Their validation auto-route rates were 84.83%, 78.37%, and 51.41%; the strongest setting fails the 70% automation minimum. Full logs and scorer outputs are in `results/experiments/mlp_weight_decay/`.
+- **V, Verified where we did not tune:** each candidate was scored on the same validation split with unchanged `client/accept.py`. No Field A, Field B, or frozen-test data was used for tuning.
+- **Alternatives eliminated:** weight decay 0.00001 and 0.0001 worsened validation loss and cost; 0.001 further worsened validation loss and failed the automation term.
+- **E, Explain and record:** keep `NN_WEIGHT_DECAY = 0` in `src/settings.py`. None of the tested regularization values improved validation loss over the reference, so weight decay did not solve the observed overfitting signal in this search. The epoch-16 checkpoint remains the reference.
+- **What would change this decision:** a broader, predeclared search or repeated-seed validation showing a regularized candidate improves loss and routing terms consistently.

@@ -4,4 +4,5 @@
 "validation","Mean EmbeddingBag","threshold 0.90, fraud guard 0.00","1595","1212","75.99","18","1.49","0/119","7/100","3332.92","True"
 "validation","LSTM (stretch)","threshold 0.90, fraud guard 0.00","1595","1234","77.37","26","2.11","1/119","3/100","4621.94","True"
 "validation","TF-IDF MLP","threshold 0.60, fraud guard 0.05, OOS cutoff 0.00, OOS weight 5","1595","1427","89.47","34","2.38","0/119","5/100","2116.61","True"
+"validation","TF-IDF MLP (OOS guard)","threshold 0.60, fraud guard 0.05, OOS cutoff 0.02, OOS weight 5","1595","1373","86.08","30","2.18","0/119","3/100","2422.57","True"
 "validation","Packed bidirectional LSTM","threshold 0.60, fraud guard 0.05, OOS cutoff 0.02, OOS weight 5","1595","1435","89.97","43","3.00","0/119","3/100","2282.13","True"

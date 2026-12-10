@@ -1,0 +1,5 @@
+weight_decay,best_epoch,train_loss_at_best,best_val_loss,train_val_gap,auto_pct,misroutes,misroute_pct,fraud_missed,oos_auto,cost_per_1000,all_terms_pass
+0.0,16,0.0282,0.5032,0.475,86.08,30,2.18,0,3,2422.57,True
+1e-05,14,0.0514,0.5245,0.4731,84.83,29,2.14,0,3,2547.96,True
+0.0001,10,0.2156,0.6085,0.393,78.37,16,1.28,0,0,2996.87,True
+0.001,15,1.0171,1.0891,0.0721,51.41,9,1.1,0,0,6056.43,False
