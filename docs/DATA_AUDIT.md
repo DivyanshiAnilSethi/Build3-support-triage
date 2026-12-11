@@ -6,18 +6,16 @@ Owner: Riya Hariya, Data and Evaluation Owner. Due at the Stage 1 gate, Mon 7 De
 
 Answer every question below with a number, a table or a short quote from the data, and name the script that produced it. A question you cannot answer yet stays visible with "open" and a date. Nothing here should be guessed.
 
-Answer every question below with a number, a table or a short quote from the data, and name the script that produced it. A question you cannot answer yet stays visible with "open" and a date. Nothing here should be guessed.
-
 ## 1. Sources and licences
 
 | Source | Link you downloaded from | Licence | Rows you received | What the licence lets you do | How you will cite it |
 |---|---|---|---|---|---|
-| Banking77 train | | | | | |
-| Banking77 test | | | | | |
-| CLINC150 | | | | | |
+| Banking77 train | [PolyAI CSV](https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/train.csv) | CC BY 4.0 | 10,003 | Share and adapt, including commercially, with attribution, a link to the licence, and notice of changes | Casanueva et al. (2020), “Efficient Intent Detection with Dual Sentence Encoders”; dataset at [PolyAI](https://github.com/PolyAI-LDN/task-specific-datasets) |
+| Banking77 test | [PolyAI CSV](https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv) | CC BY 4.0 | 3,080 | Share and adapt, including commercially, with attribution, a link to the licence, and notice of changes | Casanueva et al. (2020), “Efficient Intent Detection with Dual Sentence Encoders”; dataset at [PolyAI](https://github.com/PolyAI-LDN/task-specific-datasets) |
+| CLINC150 (`data_full.json`) | [CLINC JSON](https://raw.githubusercontent.com/clinc/oos-eval/master/data/data_full.json) | CC BY 3.0 Unported | 23,700 across train, validation, test, and OOS partitions | Share and adapt with attribution and the licence terms; preserve attribution and indicate changes | Larson et al. (2019), “An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction”; [CLINC repository](https://github.com/clinc/oos-eval) |
 
-- Did `client/build_data.py` report that every file matches the client's copy?
-- Copies of these datasets exist on other sites. Why does the source you use matter?
+- `client/build_data.py` pins source-file SHA-256 hashes and expected hashes for the generated frozen test and field sample A. In this Windows checkout, both generated files match the expected hashes after normalising CRLF line endings to LF. A fresh raw-byte success message from `python client/build_data.py` has not been captured here.
+- The source matters because the client pins exact file hashes. A mirror may redistribute the same named dataset with changed rows, labels, or formatting, making results incomparable; cite the original owners and paper as well as using the exact client-pinned files.
 
 ## 2. Counts and balance
 
@@ -45,7 +43,7 @@ Measured on the Banking77 training source by `python src/data.py audit --out dat
 
 Normalization matches the client leak checker: lowercase text, replace non-alphanumeric characters with spaces, then collapse whitespace. The raw Banking77 training source has 31 repeated normalized-text groups, with 31 extra rows beyond one per group. One pair, 'Has my top up gone through?', has conflicting labels: `pending_top_up` and `top_up_reverted`. These statistics are in `data/audit_stats.json`.
 
-`src/data.py` keeps normalized duplicate groups together on one side of the split. For the conflicting group, the lexicographically first intent determines the split stratum, while both original labels are preserved. No labels are silently changed. The final training split contains 26 repeated-text rows; none of those normalized texts occur in validation
+`src/data.py` keeps normalized duplicate groups together on one side of the split. For the conflicting group, the lexicographically first intent determines the split stratum, while both original labels are preserved. No labels are silently changed. The final training split contains 26 repeated-text rows; none of those normalized texts occur in validation.
 
 ## 5. Overlaps between sets
 
@@ -67,14 +65,23 @@ The frozen-test overlap action is documented in DEC-001. Repeated normalized tex
 
 ## 6. A 50-message read for label quality
 
-- Draw 50 training messages at random with a fixed seed (record the seed). Two members each mark every message as agree, disagree or unsure with its label, using `client/queues.md` and the map.
-- What share do you disagree with? Where do the disagreements cluster?
-- If some labels are wrong, what is the most accuracy any model could honestly show, and what does that tell you about a vendor quoting a single accuracy figure?
+**Open — 11 Dec 2026.** The 50-message sample already exists at `docs/label_audit_50.csv`; all 50 message IDs are present in the current training split. The `Riya`, `Nitish`, `final_status`, and `note` fields are still blank. Riya and Nitish should independently mark each message agree, disagree, or unsure against `client/queues.md` and `client/intent_to_queue.csv`. After both reviews, report disagreements / 50 and the intents or queues where they cluster. Any accuracy ceiling applies only to this reviewed sample, not the whole dataset.
 
 ## 7. What the data lacks for an Indian bank
 
 
-Counts below are from the raw Banking77 source and `data/audit_stats.json`: UPI appears in 4 messages; KYC, rupee/rupees, INR, Aadhaar/Aadhar, GPay, PhonePe, Paytm, NEFT, and IMPS each appear in 0. The dataset also lacks representative Indian currency and Hinglish phrasing. Field Sample B will test messages independently written by people outside the team, including Indian payment rails, rupee amounts, KYC, and Hinglish. Many HUMAN routes or wrong-queue predictions on Field Sample B would be concerning. Keyword counts alone do not establish language coverage.
+Counts below are case-insensitive whole-word matches in the raw 10,003-message Banking77 training source. `python src/data.py audit --out data/audit_stats.json` produces them under `indian_context_term_message_counts`.
+
+| Term | Messages |
+|---|---:|
+| UPI | 4 |
+| KYC, rupee, rupees, INR, Aadhaar, Aadhar, GPay, PhonePe, Paytm, NEFT, IMPS | 0 each |
+
+The current `notebook/data.ipynb` and `notebook/explore.ipynb` contain no India-term count output, so the reproducible audit JSON is the source of record. The English dataset also lacks representative Indian currency and Hinglish phrasing; keyword counts alone do not establish language coverage.
+
+**Open — 11 Dec 2026.** `data/field_b.csv` has 40 synthetic smoke-test messages. Its two label columns duplicate the intended synthetic labels, so they do not measure human agreement and must not be reported as Field B performance. Replace them with 40 independently written messages from people outside the team, 10 per member, remove personal details, and have two members label every message before scoring separately from validation and the frozen test.
+
+For a technical smoke test only, `python src/score_synthetic_field_b.py` routes these examples with the saved MLP and writes `results/field/synthetic_smoke_mlp.csv` and `.json`. Run on 12 Dec 2026, it auto-routed 26/40, sent 14/40 to HUMAN, and made 1/26 auto-route errors (B23: intended TOPUPS, predicted TRANSFERS). The scorer reported 0/5 fraud errors, 0/5 OOS auto-routes, and Rs 5,200 per 1,000. These numbers measure agreement with the synthetic intended labels only; the acceptance terms are only a guide on this sample, and the result is not customer-field performance or evidence of annotator agreement.
 
 ## 8. Decisions taken from this audit
 

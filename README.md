@@ -46,14 +46,18 @@ python client/build_data.py       # downloads and checks the data; builds the fr
 
 | Sample | What it is | Result | Evidence |
 |---|---|---|---|
-| A | 360 banking and card messages written for another dataset | | `results/field/` |
-| B | <n> messages written by people outside the team; labeller agreement <x>% (kappa <y>) | | `results/field/` |
+| A | 360 banking and card messages from CLINC150, not bank customer traffic | Neural MLP auto-routed 230/360 (63.89%); 28/230 auto-routes were wrong (12.17%); 5/90 fraud messages were misrouted; Rs 35,222.22 per 1,000. Fails the applicable terms. | `results/field/neural_mlp_field_a.json` |
+| B | 40 synthetic smoke-test messages; `label_1` and `label_2` repeat the intended label | MLP auto-routed 26/40 (65%); 1/26 auto-routes differed from the intended synthetic label; 0/5 fraud wrong; 0/5 OOS auto-routed; Rs 5,200 per 1,000. Pipeline check only, not real Field B performance or annotator agreement. | `results/field/synthetic_smoke_mlp.json` |
 
-<Two sentences: what the field samples say about the client's third claim.>
+Field A shows a substantial generalization gap between validation and a separate banking-message sample. The synthetic Field B smoke test checks that the routing and scoring pipeline runs; independently written and double-labelled external messages are still needed to assess customer wording.
 
 ## Known limitations
 
-- <Each limitation in one line, with the evidence or the reason you could not test it.>
+- **Frozen-test decision is pending:** `results/final/` has no official results and the `v1-freeze` tag is absent, so the verdict table and ship recommendation are not yet supported by frozen-test evidence.
+- **Field generalization is weak:** the selected MLP misses 5 of 90 fraud examples in Field A, misroutes 28 of 230 auto-routed messages, and costs Rs 35,222.22 per 1,000 (`results/field/neural_mlp_field_a.json`).
+- **Field B is not real field evidence yet:** the current 40 messages are synthetic and both label columns repeat the intended labels. Its smoke-test score checks the pipeline only; it cannot measure customer performance or human label agreement (`results/field/synthetic_smoke_mlp.json`).
+- **Indian language coverage is limited:** the Banking77 training source contains only 4 messages with the whole word UPI and none with the audited KYC, rupee, INR, Aadhaar, GPay, PhonePe, Paytm, NEFT or IMPS terms (`docs/DATA_AUDIT.md`).
+- **Prototype scope:** the CLI routes one text message at a time; it has not been integrated with a live support inbox or deployment system.
 
 ## Team and roles
 
