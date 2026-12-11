@@ -20,7 +20,9 @@
 
 Field sample B tests the client's third claim with real people's writing. It is never used for training.
 
-- **Size:** 40 messages (30 for a team of three); each member gathers 10.
+**Current file status:** `data/field_b.csv` contains synthetic smoke-test examples. They are not external field responses, and `label_1` / `label_2` repeat the same intended synthetic label. Replace these rows with the independently collected and labelled messages below before reporting any Field B performance or annotator agreement.
+
+- **Size:** 40 messages for this four-member team; each member gathers 10.
 - **Who writes them:** people outside your team, such as family, friends or people in other cohorts. Ask each person to write the message they would send their bank's support about a real kind of problem. Indian context is welcome: UPI, rupees, KYC, Hinglish.
 - **Privacy:** remove names, phone numbers, account or card numbers and any other personal detail before a message enters the file. Ask writers to invent details.
 - **Labelling:** two members label every message independently against `client/queues.md`, without seeing each other's labels. Labels are one of the seven queues or OUT_OF_SCOPE.

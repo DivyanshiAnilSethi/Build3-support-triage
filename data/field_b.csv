@@ -1,0 +1,41 @@
+id,text,label_1,label_2,queue
+B01,"Mere account se aaj subah ek UPI payment hua hai jo maine nahi kiya. Please check it and secure my account.",FRAUD,FRAUD,FRAUD
+B02,"I got an OTP for a card payment I didn't make, and then Rs 2,499 was deducted. Can you freeze my card?",FRAUD,FRAUD,FRAUD
+B03,"UPI app says payment successful, but I never approved it. Someone called asking for my PIN and ab paise cut gaye.",FRAUD,FRAUD,FRAUD
+B04,"There is a NEFT transfer in my statement to a name I don't know. I didn't send this money; please help stop any more transfers.",FRAUD,FRAUD,FRAUD
+B05,"My card details seem to have been used on a shopping site I don't recognise. I still have the card, but those purchases aren't mine.",FRAUD,FRAUD,FRAUD
+B06,"My new debit card was meant to arrive last week, but nothing has come yet. Can you check the delivery?",CARDS,CARDS,CARDS
+B07,"Tap to pay has stopped working on my card. Chip and PIN still work, but contactless gets declined every time.",CARDS,CARDS,CARDS
+B08,"How do I make a virtual card for online shopping? I can't find the option in the app.",CARDS,CARDS,CARDS
+B09,"I entered the wrong PIN too many times and now my card is blocked. How can I unblock it?",CARDS,CARDS,CARDS
+B10,"Card app mein dikh raha hai but activate nahi ho raha. Can you help me start using it?",CARDS,CARDS,CARDS
+B11,"I was charged Rs 250 for using an ATM, but my account plan says withdrawals are free. Why is this fee there?",CHARGES,CHARGES,CHARGES
+B12,"I paid in euros while travelling and the exchange rate looks much worse than expected. Can you explain the extra charge?",CHARGES,CHARGES,CHARGES
+B13,"The same grocery payment appears twice in my statement. I only tapped my card once; can one of the charges be reversed?",CHARGES,CHARGES,CHARGES
+B14,"There is a monthly plan fee on my account this month. I don't remember signing up for anything paid.",CHARGES,CHARGES,CHARGES
+B15,"Cash withdrawal ke baad Rs 180 fee lagi hai. Please tell me what this charge is for.",CHARGES,CHARGES,CHARGES
+B16,"I sent Rs 3,000 by UPI yesterday and it left my account, but my friend hasn't received it yet. What should I do?",TRANSFERS,TRANSFERS,TRANSFERS
+B17,"My NEFT transfer has been pending since morning. The money is debited but the other bank hasn't got it.",TRANSFERS,TRANSFERS,TRANSFERS
+B18,"I added a new beneficiary but the app still won't let me send money to them. Is there a waiting period?",TRANSFERS,TRANSFERS,TRANSFERS
+B19,"Rent payment is due today and my bank transfer is still showing as processing. Can you check when it will arrive?",TRANSFERS,TRANSFERS,TRANSFERS
+B20,"I transferred money between my accounts, but it hasn't appeared in the receiving account. It has been a few hours now.",TRANSFERS,TRANSFERS,TRANSFERS
+B21,"UPI se account top-up kiya, payment successful dikhaya but balance same hai. What happened to the money?",TOPUPS,TOPUPS,TOPUPS
+B22,"My debit card was charged when I tried to add money, but the top-up failed and my balance didn't change.",TOPUPS,TOPUPS,TOPUPS
+B23,"Can I add money to my account using cash at a shop, or does it only work through a bank transfer?",TOPUPS,TOPUPS,TOPUPS
+B24,"The app says I've reached my top-up limit for this month. Where can I see the limit and when does it reset?",TOPUPS,TOPUPS,TOPUPS
+B25,"I topped up using my card, but the money is still pending after two hours. Is that normal?",TOPUPS,TOPUPS,TOPUPS
+B26,"My KYC verification has been pending for four days. I uploaded the documents already; do you need anything else?",ACCOUNT,ACCOUNT,ACCOUNT
+B27,"I changed my phone number and now I can't get the login code. How do I update it on my account?",ACCOUNT,ACCOUNT,ACCOUNT
+B28,"I want to close my account because I no longer use it. Can I do that from the app?",ACCOUNT,ACCOUNT,ACCOUNT
+B29,"Passcode yaad nahi aa raha and the reset link isn't opening. How can I get back into my account?",ACCOUNT,ACCOUNT,ACCOUNT
+B30,"My home address is old in the app. Where do I update it so the new details show on my account?",ACCOUNT,ACCOUNT,ACCOUNT
+B31,"ATM didn't give me any cash, but Rs 5,000 was deducted from my balance. Please help me get it back.",CASH,CASH,CASH
+B32,"I need to withdraw cash today. What is the daily ATM withdrawal limit on my account?",CASH,CASH,CASH
+B33,"I asked the ATM for Rs 4,000 but it only dispensed Rs 2,000 and the full amount was debited. How do I report this?",CASH,CASH,CASH
+B34,"Is there an ATM near the railway station where I can withdraw cash using my card?",CASH,CASH,CASH
+B35,"The ATM swallowed my card after I entered the PIN. Should I wait for it or request a replacement?",CASH,CASH,CASH
+B36,"Can you suggest a good dosa place near the office for lunch?",OUT_OF_SCOPE,OUT_OF_SCOPE,OUT_OF_SCOPE
+B37,"What time does the India match start tonight?",OUT_OF_SCOPE,OUT_OF_SCOPE,OUT_OF_SCOPE
+B38,"My phone battery is draining very quickly after the latest update. Any tips?",OUT_OF_SCOPE,OUT_OF_SCOPE,OUT_OF_SCOPE
+B39,"Will it rain in Ahmedabad this weekend? I need to plan a trip.",OUT_OF_SCOPE,OUT_OF_SCOPE,OUT_OF_SCOPE
+B40,"How do I renew my passport and book an appointment?",OUT_OF_SCOPE,OUT_OF_SCOPE,OUT_OF_SCOPE

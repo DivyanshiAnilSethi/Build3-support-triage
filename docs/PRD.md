@@ -1,6 +1,6 @@
 # Product requirements: support inbox triage for the bank
 
-One page when filled. Cut words, never sections. Each section follows a letter of TRIAGE, the framework to think from the brief (our construction).
+This PRD defines the support-message routing problem, guardrails, validation targets, and evidence used to choose a model.
 
 | Owner             | Reviewed by                  | Version and date | Pull request |
 | ----------------- | ---------------------------- | ---------------- | ------------ |
@@ -36,9 +36,9 @@ flowchart LR
 
 ## I: Inputs. What you have and what you lack
 
-- Banking77 (PolyAI, CC BY 4.0): 10,003 labelled training messages in 77 intents, mapped to 7 queues by the client; CLINC150 (CC BY 3.0) supplies out-of-scope messages and field sample A. Our split: 8,451 train, 1,596 validation (119 fraud, 100 out of scope), seed 20261207 (DEC-001).
+- Banking77 (PolyAI, CC BY 4.0): 10,003 labelled training messages in 77 intents, mapped to 7 queues by the client; CLINC150 (CC BY 3.0) supplies out-of-scope messages and field sample A. After removing 26 frozen-test text overlaps, our fixed split has 8,582 train and 1,595 validation messages (119 fraud, 100 out of scope), seed 20261207 (DEC-001).
 - Biggest weakness for an Indian bank: the data is UK English; UPI appears in only 4 messages, and rupee, KYC, Aadhaar, Paytm and Hinglish are almost absent (`docs/DATA_AUDIT.md` section 7).
-- Field sample B (about 40 messages written by people outside the team, double-labelled) tests whether Indian customers' wording breaks the model.
+- Field sample B is intended to test whether Indian customers' wording breaks the model. The current 40-row file is synthetic smoke-test data, not independently collected field evidence; do not use it to claim customer performance or annotator agreement.
 
 ## Scope and non-goals
 
@@ -51,11 +51,11 @@ On our validation split the client's limits scale to: fraud at most 1 of 119, ou
 
 | Client term                                 | How we measure it          | Our target on validation, with margin | Evidence file                                                    |
 | ------------------------------------------- | -------------------------- | ------------------------------------- | ---------------------------------------------------------------- |
-| Fraud messages auto-routed to a wrong queue | `client/accept.py score` | 0 of 119 (limit 1)                    | `results/val/keyword.json`, `baseline.json`, `neural.json` |
-| Out-of-scope messages auto-routed           | `client/accept.py score` | at most 5 of 100 (limit 10)           | `results/val/keyword.json`, `baseline.json`, `neural.json` |
-| Misroutes among auto-routed messages        | `client/accept.py score` | at most 2.5% (limit 3%)               | `results/val/keyword.json`, `baseline.json`, `neural.json` |
-| Messages auto-routed                        | `client/accept.py score` | at least 75% (limit 70%)              | `results/val/keyword.json`, `baseline.json`, `neural.json` |
-| Cost per 1,000 messages                     | `client/accept.py score` | below Rs 10,000 (limit Rs 12,000)     | `results/val/keyword.json`, `baseline.json`, `neural.json` |
+| Fraud messages auto-routed to a wrong queue | `client/accept.py score` | 0 of 119 (limit 1)                    | `results/val/keyword.json`, `baseline.json`, `neural_mlp.json` |
+| Out-of-scope messages auto-routed           | `client/accept.py score` | at most 5 of 100 (limit 10)           | `results/val/keyword.json`, `baseline.json`, `neural_mlp.json` |
+| Misroutes among auto-routed messages        | `client/accept.py score` | at most 2.5% (limit 3%)               | `results/val/keyword.json`, `baseline.json`, `neural_mlp.json` |
+| Messages auto-routed                        | `client/accept.py score` | at least 75% (limit 70%)              | `results/val/keyword.json`, `baseline.json`, `neural_mlp.json` |
+| Cost per 1,000 messages                     | `client/accept.py score` | below Rs 10,000 (limit Rs 12,000)     | `results/val/keyword.json`, `baseline.json`, `neural_mlp.json` |
 
 Our targets are stricter than the limits because validation comes from the same source as training and is easier than the frozen test and real customer messages.
 
@@ -64,8 +64,8 @@ Our targets are stricter than the limits because validation comes from the same 
 | Option                       | What it is                                                                                      | Evidence for                          | Evidence against                                                        | The deciding number                                                                                 | Verdict and date                                    |
 | ---------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | Keyword router               | The client's 7 ordered rules; first match wins, no match goes to HUMAN                          | Simple, already in use                | Misses fraud worded without keywords; earlier rules grab mixed messages | 45 of 119 fraud wrong, 24.0% misroutes, Rs 66,642 per 1,000 (`results/val/keyword.json`, DEC-002) | Eliminated as the product, kept as reference, 7 Dec |
-| TF-IDF + logistic regression | Word and word-pair weights, probabilities for 77 intents summed to 7 queues, threshold to HUMAN | Fast, explainable, gives a confidence | Ignores word order beyond pairs                                         | To be filled Tue 8 Dec from `results/val/baseline.json`                                           | Pending                                             |
-| Small neural model           | Word embeddings averaged, one linear layer, early stopping                                      | Learns word meaning from data         | Needs more tuning, harder to explain                                    | To be filled Wed 9 Dec                                                                              | Pending                                             |
+| TF-IDF + logistic regression | Word and word-pair weights, probabilities for 77 intents summed to 7 queues, threshold to HUMAN | Fast, explainable, gives a confidence | Ignores word order beyond pairs | 26 of 1,353 auto-routed messages misrouted (1.9%); 0/119 fraud wrong; 5/100 out-of-scope auto-routed; 84.8% auto-routed; Rs 2,472.73 per 1,000. All five terms pass on validation (`results/val/baseline.json`; threshold 0.5, fraud rule 0.2 in DEC-003). | Selected as baseline, 8 Dec |
+| TF-IDF + neural MLP          | Word unigram/bigram TF-IDF into a 256-unit MLP, dropout 0.5, early stopping                       | Learns non-linear feature combinations | Harder to explain; Field A generalization is weak                        | At threshold 0.60, fraud guard 0.05, OOS cutoff 0.02: 1,373/1,595 auto-routed (86.08%); 30/1,373 misroutes (2.18%); 0/119 fraud wrong; 3/100 OOS auto-routed; Rs 2,422.57 per 1,000. All five validation terms pass (`results/val/neural_mlp.json`; DEC-005/006). Field A fails terms (`results/field/neural_mlp_field_a.json`). | Validation-selected candidate, not yet a frozen-test ship decision, 10 Dec |
 
 ## G: Guardrails. When the system refuses and hands over
 
@@ -73,7 +73,7 @@ Our targets are stricter than the limits because validation comes from the same 
 - Confidence of the best queue below the chosen threshold → HUMAN. Test: the threshold in the settings file is applied in `results/val/*.csv`; every row below it is HUMAN.
 - Message not about banking → HUMAN because confidence is low. Test: at most 5 of the 100 out-of-scope validation messages are auto-routed.
 - Nonsense input (e.g. "asdfgh") → HUMAN. Test: `python src/predict.py "asdfgh"` prints HUMAN.
-- Fraud rule: not added yet; decided on Tue 8 Dec from the baseline's validation results and recorded in DECISIONS.
+- Fraud guard: for the baseline, a message with FRAUD probability at least 0.20 but another top queue is sent to HUMAN. For the neural MLP the guard is 0.05; its OOS probability cutoff is 0.02. Values are in `src/settings.py` and DEC-003/006.
 
 ## E: Evidence that would change the decision
 
@@ -86,6 +86,6 @@ Our targets are stricter than the limits because validation comes from the same 
 | Risk                                    | Likelihood | Impact | Mitigation                                                    | Owner             |
 | --------------------------------------- | ---------- | ------ | ------------------------------------------------------------- | ----------------- |
 | No threshold meets the fraud term       | Medium     | High   | Try a fraud rule and record it as an alternative              | Divyanshi Sethi   |
-| Neural model does not beat the baseline | Medium     | Medium | Report it honestly; ship the better system                    | Nitish Varma      |
-| Field sample B replies arrive late      | Medium     | Medium | Each member chases their 10 by Tuesday evening                | Sagar Singh Bhati |
+| Neural model does not generalize to field wording | Medium | High | Field A fails validation terms; report the gap and collect independent Field B messages before claiming customer performance | Nitish Varma |
+| Independent Field B messages are not yet collected | High | Medium | Collect 40 external messages, 10 per member, remove personal details, and independently double-label | Sagar Singh Bhati |
 | A late split change invalidates numbers | Low        | High   | Split frozen after Tuesday's gate; check val ids on Wednesday | Riya Hariya       |

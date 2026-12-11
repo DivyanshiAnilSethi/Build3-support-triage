@@ -5,7 +5,7 @@
 
 import os
 import sys
-import pickle
+import joblib
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -70,4 +70,5 @@ else:
 
 # 8. save the trained model for predict.py
 os.makedirs("models", exist_ok=True)
-pickle.dump((tfidf, model), open("models/baseline.pkl", "wb"))
+joblib.dump((tfidf, model), "models/baseline.joblib")
+print("saved models/baseline.joblib")
