@@ -1,0 +1,22 @@
+{
+  "gold": "C:\\Users\\amarp\\Desktop\\Build3-support-triage\\data\\field_b.csv",
+  "pred": "C:\\Users\\amarp\\Desktop\\Build3-support-triage\\results\\field\\synthetic_smoke_logistic.csv",
+  "commit": "333a26d",
+  "n": 40,
+  "auto": 26,
+  "mis": 2,
+  "fraud": 5,
+  "fraud_missed": 0,
+  "oos": 5,
+  "oos_auto": 1,
+  "humans": 14,
+  "cost": 6200.0,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": true,
+    "Out-of-scope messages auto-routed": false,
+    "Misroutes among auto-routed messages": false,
+    "Messages auto-routed": false,
+    "Cost per 1,000 messages": true
+  },
+  "all_terms_pass": false
+}
